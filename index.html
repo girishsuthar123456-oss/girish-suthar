@@ -31,8 +31,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-BzE2UXGa.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DV6Oxm-M.css">
+    <script type="module" crossorigin src="./assets/index-C3go6arj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-sXYW8deW.css">
   </head>
   <body>
     <!-- Minimal Ignition Preloader -->
@@ -216,7 +216,7 @@
 
       <!-- SECTION 2.5: SACRED MANTRA -->
       <section id="mantra" class="section mantra-section">
-        <div class="mantra-card">
+        <div id="mantra-card" class="mantra-card" role="button" tabindex="0" aria-label="Tap to hear Krishna Mantra chant">
           <svg class="mantra-wheel" viewBox="0 0 260 260" aria-hidden="true">
             <circle cx="130" cy="130" r="120" fill="none" stroke="rgba(245,158,11,0.18)" stroke-width="1" />
             <circle cx="130" cy="130" r="98" fill="none" stroke="rgba(245,158,11,0.28)" stroke-width="1" stroke-dasharray="4 6" />
@@ -236,6 +236,7 @@
           <p class="mantra-meaning">
             “Salutations to Lord Krishna, the Supreme Soul, who removes all suffering from those who surrender with devotion.”
           </p>
+          <span id="mantra-tap-hint" class="mantra-tap-hint">🔊 TAP TO LISTEN MANTRA</span>
         </div>
       </section>
 
@@ -288,7 +289,7 @@
       <!-- SECTION 3.6: FAVORITE ANIME / GOKU AURA TRIBUTE -->
       <section id="goku" class="section goku-section">
         <div class="goku-shell">
-          <div class="goku-art-wrap">
+          <div id="goku-trigger" class="goku-art-wrap" role="button" tabindex="0" aria-label="Tap Goku for Power-Up animation">
             <div class="goku-aura" aria-hidden="true"></div>
             <img
               src="./media/goku-aura.jpg"
@@ -296,7 +297,7 @@
               class="goku-img"
               loading="lazy"
             />
-            <span class="goku-badge">ULTRA INSTINCT · MINDSET</span>
+            <span class="goku-badge">⚡ TAP FOR POWER UP</span>
           </div>
           <div class="goku-copy">
             <span class="section-tag">FAVORITE ANIME · INSPIRATION</span>
@@ -542,6 +543,16 @@
         <button id="pass-flip-btn" class="icon-btn pass-flip-btn" type="button">
           ↻ FLIP CARD
         </button>
+      </div>
+    </div>
+
+    <!-- Fullscreen Goku Power-Up Breakout Overlay -->
+    <div id="goku-fx" class="goku-fx" aria-hidden="true">
+      <div class="goku-fx-ring"></div>
+      <div class="goku-fx-ring r2"></div>
+      <div class="goku-fx-stage">
+        <img src="./media/goku-aura.jpg" alt="Goku Power Up" class="goku-fx-img" />
+        <div class="goku-fx-label">SUPER SAIYAN · UNLEASHED</div>
       </div>
     </div>
 
