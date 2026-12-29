@@ -31,8 +31,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-D9jQQfe8.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CuIPTqPw.css">
+    <script type="module" crossorigin src="./assets/index-DJ9Atvf2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C7DEW8jV.css">
   </head>
   <body>
     <!-- Minimal Ignition Preloader -->
@@ -214,9 +214,9 @@
         </div>
       </section>
 
-      <!-- SECTION 2.5: SACRED MANTRA -->
+      <!-- SECTION 2.5: SACRED MANTRA (Silent Visual) -->
       <section id="mantra" class="section mantra-section">
-        <div id="mantra-card" class="mantra-card" role="button" tabindex="0" aria-label="Tap to hear Krishna Mantra chant">
+        <div class="mantra-card">
           <svg class="mantra-wheel" viewBox="0 0 260 260" aria-hidden="true">
             <circle cx="130" cy="130" r="120" fill="none" stroke="rgba(245,158,11,0.18)" stroke-width="1" />
             <circle cx="130" cy="130" r="98" fill="none" stroke="rgba(245,158,11,0.28)" stroke-width="1" stroke-dasharray="4 6" />
@@ -236,7 +236,6 @@
           <p class="mantra-meaning">
             “Salutations to Lord Krishna, the Supreme Soul, who removes all suffering from those who surrender with devotion.”
           </p>
-          <span id="mantra-tap-hint" class="mantra-tap-hint">🔊 TAP TO LISTEN MANTRA</span>
         </div>
       </section>
 
@@ -268,6 +267,37 @@
 
         <div class="carousel-sub">
           <button id="autospin-btn" class="icon-btn" type="button">AUTO SPIN: ON</button>
+        </div>
+      </section>
+
+      <!-- SECTION 3.2: FEATURED REEL VIDEO (Exclusive Auto-Focus Audio) -->
+      <section id="reel" class="section reel-section">
+        <div class="reel-shell">
+          <div class="reel-frame">
+            <video
+              id="reel-video"
+              src="./media/girish-reel-2.mp4"
+              poster="./media/girish-reel-2-poster.jpg"
+              playsinline
+              webkit-playsinline
+              controls
+              preload="metadata"
+            ></video>
+          </div>
+          <div class="reel-copy">
+            <span class="section-tag">FEATURED REEL · HD</span>
+            <h2 class="section-title">
+              Another <span class="italic-accent">perspective.</span>
+            </h2>
+            <p class="section-desc">
+              Play this reel with sound — all other background audio automatically pauses so you hear only the video cleanly.
+            </p>
+            <div class="reel-actions">
+              <button id="reel-play-btn" class="rev-btn share-btn" type="button">
+                <span class="rev-text" id="reel-play-label">▶ PLAY WITH SOUND</span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
