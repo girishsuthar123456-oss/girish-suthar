@@ -31,8 +31,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-C3go6arj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-sXYW8deW.css">
+    <script type="module" crossorigin src="./assets/index-DCLznqOy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CuIPTqPw.css">
   </head>
   <body>
     <!-- Minimal Ignition Preloader -->
@@ -56,8 +56,8 @@
       </div>
     </div>
 
-    <!-- Girish's custom uploaded soundtrack -->
-    <audio id="bg-music" src="./media/girish-music.mp3" loop preload="metadata"></audio>
+    <!-- Girish's custom instrumental soundtrack loop -->
+    <audio id="bg-music" src="./media/girish-instrumental.mp3" loop preload="metadata"></audio>
 
     <!-- Hidden source video used as live Three.js WebGL VideoTexture -->
     <video
@@ -289,15 +289,16 @@
       <!-- SECTION 3.6: FAVORITE ANIME / GOKU AURA TRIBUTE -->
       <section id="goku" class="section goku-section">
         <div class="goku-shell">
-          <div id="goku-trigger" class="goku-art-wrap" role="button" tabindex="0" aria-label="Tap Goku for Power-Up animation">
-            <div class="goku-aura" aria-hidden="true"></div>
+          <div id="goku-trigger" class="goku-art-wrap" role="button" tabindex="0" aria-label="Tap Goku to cycle transformations">
+            <div id="goku-card-aura" class="goku-aura" aria-hidden="true"></div>
             <img
+              id="goku-card-img"
               src="./media/goku-aura.jpg"
-              alt="Goku golden aura anime artwork"
+              alt="Goku transformation artwork"
               class="goku-img"
               loading="lazy"
             />
-            <span class="goku-badge">⚡ TAP FOR POWER UP</span>
+            <span id="goku-card-badge" class="goku-badge">⚡ TAP TO TRANSFORM · 1/4</span>
           </div>
           <div class="goku-copy">
             <span class="section-tag">FAVORITE ANIME · INSPIRATION</span>
@@ -311,6 +312,15 @@
               <span class="goku-pill">DRAGON BALL</span>
               <span class="goku-pill">NEVER GIVE UP</span>
               <span class="goku-pill">PURE FOCUS</span>
+            </div>
+            <div class="power-meter" aria-live="polite">
+              <div class="power-meter-top">
+                <span class="spec-label">POWER LEVEL</span>
+                <span id="goku-power-val" class="power-val">9,001</span>
+              </div>
+              <div class="power-bar-track">
+                <div id="goku-power-fill" class="power-bar-fill"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -546,13 +556,14 @@
       </div>
     </div>
 
-    <!-- Fullscreen Goku Power-Up Breakout Overlay -->
+    <!-- Fullscreen Goku Power-Up Breakout Overlay (Multi-Form Cycle) -->
     <div id="goku-fx" class="goku-fx" aria-hidden="true">
       <div class="goku-fx-ring"></div>
       <div class="goku-fx-ring r2"></div>
       <div class="goku-fx-stage">
-        <img src="./media/goku-aura.jpg" alt="Goku Power Up" class="goku-fx-img" />
-        <div class="goku-fx-label">SUPER SAIYAN · UNLEASHED</div>
+        <img id="goku-fx-img" src="./media/goku-aura.jpg" alt="Goku Transformation" class="goku-fx-img" />
+        <div id="goku-fx-label" class="goku-fx-label">SUPER SAIYAN · UNLEASHED</div>
+        <div id="goku-fx-sub" class="goku-fx-sub">FORM 1 / 4 · TAP AGAIN TO TRANSFORM</div>
       </div>
     </div>
 
