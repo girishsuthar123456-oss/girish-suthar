@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Girish Suthar · Ride More, Worry Less</title>
+    <meta
+      name="description"
+      content="Girish Suthar's interactive 3D digital experience — Ride More, Worry Less."
+    />
+    <meta name="theme-color" content="#08080a" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='3'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='%23f4eedc' font-family='Arial,sans-serif' font-weight='800' font-size='28'%3EG%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-C6d9MLBG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ZBbpCyR0.css">
+  </head>
+  <body>
+    <!-- Minimal Ignition Preloader -->
+    <div id="loader" class="loader" aria-hidden="true">
+      <div class="loader-inner">
+        <div class="loader-brand">GIRISH SUTHAR</div>
+        <div class="loader-bar-wrap">
+          <div id="loader-bar" class="loader-bar"></div>
+        </div>
+        <div class="loader-meta">
+          <span>IGNITION</span>
+          <span id="loader-pct">00%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real stereo soft ambient music track -->
+    <audio id="bg-music" src="./media/soft-ambient.mp3" loop preload="auto"></audio>
+
+    <!-- Hidden source video used as live Three.js WebGL VideoTexture -->
+    <video
+      id="hero-video"
+      src="./media/girish-ride.mp4"
+      poster="./media/poster-side.jpg"
+      playsinline
+      webkit-playsinline
+      loop
+      muted
+      autoplay
+      preload="auto"
+      crossorigin="anonymous"
+      style="display: none"
+    ></video>
+
+    <!-- Full-Viewport Interactive 3D WebGL World -->
+    <canvas id="bg-canvas" aria-label="Interactive 3D scene featuring Girish's bike video"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Floating Header -->
+    <header id="header" class="header">
+      <a href="#top" class="logo" aria-label="Girish Suthar Home">
+        <span class="logo-dot"></span>
+        <span>GIRISH SUTHAR</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#gears">Gears</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#throttle">Throttle</a>
+        <a href="#connect">Connect</a>
+      </nav>
+
+      <button id="sound-btn" class="sound-btn" type="button" aria-pressed="false">
+        <span class="eq" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span id="sound-label">MUSIC OFF</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- SECTION 1: 3D HERO MONOLITH -->
+      <section id="top" class="hero">
+        <div class="hero-top-meta">
+          <span class="pill-badge">
+            <span class="pulse-dot"></span>
+            <span id="hero-badge">3D DIGITAL GARAGE</span>
+          </span>
+          <span class="mono-dim" id="hero-location">SURAT · IN</span>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-kicker">
+            <span class="italic-serif">Introducing</span> the 3D ride space of
+          </p>
+          <h1 class="hero-title" id="hero-title">GIRISH SUTHAR</h1>
+          <p class="hero-subtitle" id="hero-tagline">Ride More. Worry Less.</p>
+          <p class="hero-hint">
+            Drag anywhere to tilt the 3D frame · Tap MUSIC ON for soft ambient vibes
+          </p>
+
+          <div class="camera-controls" role="group" aria-label="3D Camera View">
+            <button class="cam-btn active" data-cam="hero" type="button">Hero</button>
+            <button class="cam-btn" data-cam="orbit" type="button">Orbit</button>
+            <button class="cam-btn" data-cam="low" type="button">Low Angle</button>
+            <button class="cam-btn" data-cam="wide" type="button">Wide</button>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <a href="#gears" class="scroll-cue">
+            <span class="scroll-line"></span>
+            <span>SCROLL TO EXPLORE</span>
+          </a>
+          <div class="video-controls">
+            <button id="play-toggle" class="icon-btn" type="button" title="Play / Pause video">
+              <span id="play-label">PAUSE</span>
+            </button>
+            <button id="replay-btn" class="icon-btn" type="button" title="Replay from start">
+              ↻
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THREE GEARS (3D Tilting Glass Cards) -->
+      <section id="gears" class="section gears-section">
+        <div class="section-head">
+          <span class="section-tag">01 · PHILOSOPHY</span>
+          <h2 class="section-title">
+            Built on <span class="italic-accent">three gears.</span>
+          </h2>
+          <p class="section-desc">
+            Move your cursor across each plate to catch the brushed amber light.
+          </p>
+        </div>
+
+        <div id="gears-grid" class="gears-grid"></div>
+      </section>
+
+      <!-- SECTION 3: 3D ORBITAL RIDE GALLERY -->
+      <section id="gallery" class="section gallery-section">
+        <div class="section-head">
+          <span class="section-tag">02 · REEL FRAMES</span>
+          <h2 class="section-title">
+            Captured in <span class="italic-accent">3D orbit.</span>
+          </h2>
+          <p class="section-desc">
+            Every moment from the ride — spin the ring or click any frame to expand.
+          </p>
+        </div>
+
+        <div class="carousel-stage">
+          <div id="carousel-ring" class="carousel-ring"></div>
+        </div>
+
+        <div class="carousel-controls">
+          <button id="prev-slide" class="circle-btn" type="button" aria-label="Previous frame">←</button>
+          <div class="carousel-caption">
+            <span id="slide-tag" class="mono-amber">CHAPTER 01</span>
+            <h3 id="slide-title">Approach</h3>
+            <p id="slide-desc">Walking up to the steel &amp; ivory Classic.</p>
+          </div>
+          <button id="next-slide" class="circle-btn" type="button" aria-label="Next frame">→</button>
+        </div>
+
+        <div class="carousel-sub">
+          <button id="autospin-btn" class="icon-btn" type="button">AUTO SPIN: ON</button>
+        </div>
+      </section>
+
+      <!-- SECTION 4: INTERACTIVE IGNITION & TACHOMETER -->
+      <section id="throttle" class="section throttle-section">
+        <div class="section-head">
+          <span class="section-tag">03 · INTERACTIVE</span>
+          <h2 class="section-title">
+            Feel the <span class="italic-accent">throttle.</span>
+          </h2>
+          <p class="section-desc">
+            Hold the ignition button (or press <strong>SPACE</strong>) to rev the 3D world into overdrive.
+          </p>
+        </div>
+
+        <div class="tach-card">
+          <div class="tach-wrap">
+            <svg id="tach-svg" class="tach-svg" viewBox="0 0 360 220" role="img" aria-label="Interactive RPM tachometer">
+              <defs>
+                <linearGradient id="rpmGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f4eedc" />
+                  <stop offset="55%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#ff4d1a" />
+                </linearGradient>
+              </defs>
+              <!-- Background Arc -->
+              <path
+                d="M 45 190 A 135 135 0 1 1 315 190"
+                fill="none"
+                stroke="rgba(244,238,220,0.12)"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <!-- Active Progress Arc -->
+              <path
+                id="rpm-arc"
+                d="M 45 190 A 135 135 0 1 1 315 190"
+                fill="none"
+                stroke="url(#rpmGrad)"
+                stroke-width="14"
+                stroke-linecap="round"
+                stroke-dasharray="585"
+                stroke-dashoffset="585"
+              />
+              <!-- Needle -->
+              <g id="rpm-needle" transform="rotate(-128 180 185)">
+                <line
+                  x1="180"
+                  y1="185"
+                  x2="180"
+                  y2="68"
+                  stroke="#ff7a18"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <circle cx="180" cy="185" r="11" fill="#111013" stroke="#f59e0b" stroke-width="3" />
+              </g>
+            </svg>
+
+            <div class="tach-readout">
+              <div id="tach-rpm" class="tach-number">0000</div>
+              <div class="tach-unit">RPM · <span id="tach-speed">0</span> KM/H</div>
+            </div>
+          </div>
+
+          <button id="rev-btn" class="rev-btn" type="button">
+            <span class="rev-ring"></span>
+            <span class="rev-text">HOLD TO REV</span>
+            <span class="rev-sub">PRESS &amp; HOLD / SPACE</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 5: CONNECT -->
+      <section id="connect" class="section connect-section">
+        <div class="section-head">
+          <span class="section-tag">04 · CONNECT</span>
+          <h2 class="section-title">
+            Find <span class="italic-accent">Girish Suthar.</span>
+          </h2>
+          <p class="section-desc">
+            Always down for good rides, creative projects, and bold ideas.
+          </p>
+        </div>
+
+        <div id="socials-list" class="socials-list"></div>
+
+        <div class="connect-actions">
+          <button id="share-btn" class="rev-btn share-btn" type="button">
+            <span class="rev-text">SHARE THIS 3D LINK</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">
+        <span class="footer-brand">GIRISH SUTHAR</span>
+        <span class="mono-dim">© 2026 · Built in 3D</span>
+      </div>
+      <a href="#top" class="back-top">↑ Back to top</a>
+    </footer>
+
+    <!-- Fixed Bottom-Right Telemetry Pill -->
+    <div class="telemetry" aria-hidden="true">
+      <span class="tele-label">SPD</span>
+      <span id="tele-speed" class="tele-val">00</span>
+      <span class="tele-sep">·</span>
+      <span class="tele-label">SEC</span>
+      <span id="tele-sec" class="tele-val">01</span>
+    </div>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close preview">✕</button>
+      <div class="lightbox-card">
+        <img id="lightbox-img" src="" alt="" />
+        <div class="lightbox-meta">
+          <span id="lightbox-tag" class="mono-amber"></span>
+          <h3 id="lightbox-title"></h3>
+          <p id="lightbox-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </body>
+</html>
