@@ -20,8 +20,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-7ZXuWzdP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DQd2UTOM.css">
+    <script type="module" crossorigin src="./assets/index-hECfSb6A.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CKdT3psL.css">
   </head>
   <body>
     <!-- Minimal Ignition Preloader -->
@@ -68,6 +68,10 @@
     <div class="vignette" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
 
+    <!-- Custom Magnetic Gold Cursor (Desktop pointer only) -->
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
     <!-- Floating Header -->
     <header id="header" class="header">
       <a href="#top" class="logo" aria-label="Girish Suthar Home">
@@ -110,11 +114,12 @@
             <span id="hero-badge">3D DIGITAL GARAGE</span>
           </span>
           <span class="mono-dim" id="hero-location">SURAT · IN</span>
+          <span class="mono-amber" id="hero-live-time"></span>
         </div>
 
         <div class="hero-content">
           <p class="hero-kicker">
-            <span class="italic-serif">Introducing</span> the 3D ride space of
+            <span class="italic-serif" id="hero-greeting">Introducing</span> the 3D ride space of
           </p>
           <h1 class="hero-title" id="hero-title">GIRISH SUTHAR</h1>
           <p class="hero-subtitle" id="hero-tagline">Ride More. Worry Less.</p>
@@ -226,6 +231,21 @@
         </div>
       </section>
 
+      <!-- SECTION 3.5: ROUTE & DREAM RIDES TIMELINE -->
+      <section id="routes" class="section routes-section">
+        <div class="section-head">
+          <span class="section-tag">02.5 · ROUTE LOG</span>
+          <h2 class="section-title">
+            Miles &amp; <span class="italic-accent">dream rides.</span>
+          </h2>
+          <p class="section-desc">
+            From coastal morning runs to high-altitude bucket-list passes. Tap a route to highlight.
+          </p>
+        </div>
+
+        <div id="routes-grid" class="routes-grid"></div>
+      </section>
+
       <!-- SECTION 4: INTERACTIVE IGNITION & TACHOMETER -->
       <section id="throttle" class="section throttle-section">
         <div class="section-head">
@@ -288,11 +308,16 @@
             </div>
           </div>
 
-          <button id="rev-btn" class="rev-btn" type="button">
-            <span class="rev-ring"></span>
-            <span class="rev-text">HOLD TO REV</span>
-            <span class="rev-sub">PRESS &amp; HOLD / SPACE</span>
-          </button>
+          <div class="tach-actions">
+            <button id="rev-btn" class="rev-btn" type="button">
+              <span class="rev-ring"></span>
+              <span class="rev-text">HOLD TO REV</span>
+              <span class="rev-sub">PRESS &amp; HOLD / SPACE</span>
+            </button>
+            <button id="thump-btn" class="icon-btn thump-btn" type="button">
+              ✦ TAP FOR THUMP
+            </button>
+          </div>
         </div>
       </section>
 
@@ -403,17 +428,32 @@
 
           <!-- Back Face -->
           <div class="pass-face pass-back">
-            <div class="pass-back-crest">GS</div>
-            <h3 class="pass-back-title">Connect With Girish</h3>
-            <p class="pass-back-sub">Official social handles &amp; direct contact</p>
+            <div class="pass-qr-row">
+              <img
+                class="pass-qr"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&bgcolor=141216&color=f59e0b&data=https://girishsuthar123456-oss.github.io/girish-suthar/"
+                alt="QR code to Girish Suthar 3D website"
+                loading="lazy"
+              />
+              <div class="pass-qr-info">
+                <div class="pass-back-crest">GS</div>
+                <h3 class="pass-back-title">Scan &amp; Connect</h3>
+                <p class="pass-back-sub">Open on any phone</p>
+              </div>
+            </div>
             <div class="pass-links">
               <a href="https://www.instagram.com/girish_official_s/" target="_blank" rel="noopener noreferrer">Instagram · @girish_official_s ↗</a>
               <a href="https://www.youtube.com/@girishsuthar334" target="_blank" rel="noopener noreferrer">YouTube · @girishsuthar334 ↗</a>
               <a href="https://github.com/girishsuthar123456-oss" target="_blank" rel="noopener noreferrer">GitHub · girishsuthar123456-oss ↗</a>
             </div>
-            <button id="pass-copy-btn" class="rev-btn pass-copy-btn" type="button">
-              <span class="rev-text">COPY LIVE LINK</span>
-            </button>
+            <div class="pass-back-actions">
+              <button id="pass-copy-btn" class="rev-btn pass-copy-btn" type="button">
+                <span class="rev-text">COPY LINK</span>
+              </button>
+              <button id="pass-vcard-btn" class="icon-btn" type="button">
+                ↓ SAVE CONTACT
+              </button>
+            </div>
           </div>
         </div>
 
