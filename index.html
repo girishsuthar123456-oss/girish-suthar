@@ -32,10 +32,29 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="./assets/index-C6BDvTvG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DOuu5vBE.css">
+    <script type="module" crossorigin src="./assets/index-CT6gELQP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C9wWNYiH.css">
   </head>
   <body>
+    <!-- Instant Entry Curtain (guarantees browser allows music immediately on 1st tap!) -->
+    <div id="enter-curtain" class="enter-curtain" role="dialog" aria-label="Enter Girish Suthar 3D experience">
+      <div class="enter-inner">
+        <div class="loader-crest" aria-hidden="true">
+          <svg viewBox="0 0 72 72" width="68" height="68">
+            <circle cx="36" cy="36" r="32" fill="none" stroke="rgba(245,158,11,0.32)" stroke-width="1" />
+            <circle cx="36" cy="36" r="25" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" />
+            <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" fill="#f4eedc" font-family="Instrument Serif, Georgia, serif" font-size="24" letter-spacing="2">GS</text>
+          </svg>
+        </div>
+        <div class="enter-brand">GIRISH SUTHAR</div>
+        <p class="enter-sub">Ride More. Worry Less.</p>
+        <button id="enter-music-btn" class="rev-btn enter-btn" type="button">
+          <span class="rev-text">▶ ENTER WITH MUSIC</span>
+        </button>
+        <button id="enter-muted-btn" class="enter-muted" type="button">Enter muted</button>
+      </div>
+    </div>
+
     <!-- Minimal Ignition Preloader -->
     <div id="loader" class="loader" aria-hidden="true">
       <div class="loader-inner">
